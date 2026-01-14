@@ -1,0 +1,32 @@
+import { expect, test } from '@playwright/test';
+
+test('test', async ({ page }) => {
+  await page.goto('http://localhost:5173/');
+  await expect(page.getByRole('heading', { name: 'First-Time Loan Application' })).toBeVisible();
+  await page.getByRole('button', { name: 'Start Application' }).click();
+  await page.getByRole('textbox', { name: 'Phone Number' }).click();
+  await page.getByRole('textbox', { name: 'Phone Number' }).fill('0728322456');
+  await page.getByRole('button', { name: 'Send OTP' }).click();
+  await page.getByRole('textbox', { name: 'One-Time Password' }).click();
+  await page.getByRole('textbox', { name: 'One-Time Password' }).fill('0000');
+  await page.getByRole('button', { name: 'Verify' }).click();
+  await expect(page.getByRole('heading', { name: 'Personal Details' })).toBeVisible();
+  await page.getByRole('textbox', { name: 'Full Name *' }).click();
+  await page.getByRole('textbox', { name: 'Full Name *' }).fill('james lewis');
+  await page.getByRole('textbox', { name: 'National ID *' }).click();
+  await page.getByRole('textbox', { name: 'National ID *' }).fill('123455');
+  await page.getByRole('textbox', { name: 'Email Address' }).click();
+  await page.getByRole('textbox', { name: 'Email Address' }).fill('james@gmail.com');
+  await page.getByRole('textbox', { name: 'Date of Birth *' }).press('ArrowLeft');
+  await page.getByRole('textbox', { name: 'Date of Birth *' }).fill('1990-12-12');
+  await page.getByRole('button', { name: 'Next' }).click();
+  await expect(page.getByRole('heading', { name: 'Loan Details' })).toBeVisible();
+  await page.getByRole('spinbutton', { name: 'Loan Amount *' }).click();
+  await page.getByRole('spinbutton', { name: 'Loan Amount *' }).fill('50000');
+  await page.getByLabel('Loan Term (days) *').selectOption('60');
+  await page.getByRole('textbox', { name: 'Purpose *' }).click();
+  await page.getByRole('textbox', { name: 'Purpose *' }).fill('Busiess');
+  await page.getByRole('button', { name: 'Submit Application' }).click();
+  await expect(page.getByRole('heading', { name: 'Application Decision' })).toBeVisible();
+  await expect(page.getByText('APPROVED', { exact: true })).toBeVisible();
+});
